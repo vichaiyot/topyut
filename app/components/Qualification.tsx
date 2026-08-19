@@ -10,15 +10,15 @@ interface QualificationItem {
 const leftItems: QualificationItem[] = [
     {
         id: 'qual-1',
-        text: 'จดทะเบียนบิติคนคลองของกระทรวงพาณิชย์'
+        text: '	จดทะเบียนนิติบุคคลของกระทรวงพาณิชย์'
     },
     {
         id: 'qual-2',
-        text: 'มีใบรับรองมาตรฐานค่า เช่น อย., GMP, ISO, HACCP, HALAL เป็นต้น'
+        text: 'มีใบรับรองมาตรฐานสินค้า เช่น อย., GMP, ISO, HACCP, HALAL เป็นต้น'
     },
     {
         id: 'qual-3',
-        text: 'มีอกสารรายละเอียดเกี่ยวกับบริษัท (Company Profile) หรือ รายละเอียดเกี่ยวกับสินค้า (Product Profile)'
+        text: 'มีเอกสารรายละเอียดเกี่ยวกับบริษัท (Company Profile) หรือ รายละเอียดเกี่ยวกับสินค้า (Product Profile)'
     }
 ]
 
@@ -29,11 +29,11 @@ const rightItems: QualificationItem[] = [
     },
     {
         id: 'qual-5',
-        text: 'เป็นสมาชิกกรรมสมเสริมการค้าระหว่างประเทศ หรือสมาชิก Thaitrade.com'
+        text: 'เป็นสมาชิกกรมส่งเสริมการค้าระหว่างประเทศ หรือ สมาชิก Thaitrade.com'
     },
     {
         id: 'qual-6',
-        text: 'คุณสมบัติเพิ่มเติมฯ ตามข้อกำหนดของแต่งแพลตฟอร์ม'
+        text: 'คุณสมบัติเพิ่มเติมอื่น ๆ ตามข้อกำหนด ของแต่ละแพลตฟอร์ม'
     }
 ]
 
@@ -41,7 +41,7 @@ function Qualification() {
     return (
         <section className="w-full bg-[#333535] py-12 sm:py-16 md:py-20 lg:py-24 2xl:py-28 px-4 sm:px-6 md:px-8">
             <div className="max-w-7xl mx-auto">
-                
+
                 {/* Main Card */}
                 <div className="
                     relative
@@ -53,17 +53,17 @@ function Qualification() {
                     overflow-hidden
                     shadow-lg
                 ">
-                    
+
                     {/* Decorative gradient corner - Yellow glow */}
                     <div className="absolute top-[-150px] right-[-140px] w-[450px] h-[450px] bg-gradient-to-br from-[#FFCC00]/50 to-transparent rounded-full blur-3xl pointer-events-none" />
-                    
+
                     {/* Additional glow layer for more depth */}
                     <div className="absolute top-12 right-12 w-96 h-96 bg-gradient-to-br from-[#FFCC00]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
-                    
+
                     <div className="relative z-10">
-                        
+
                         {/* Title with accent bar */}
-                        <div className="mb-10 sm:mb-12 md:mb-16 flex items-center gap-4">
+                        <div className="mb-5 sm:mb-6 md:mb-8 flex items-center gap-4">
                             <div className="h-[40px] w-1.5 bg-gradient-to-b from-[#FFCC00] to-yellow-600 " />
                             <h2 className="font-line text-[32px]  font-bold text-white">
                                 คุณสมบัติเบื้องต้น
@@ -72,7 +72,7 @@ function Qualification() {
 
                         {/* Qualifications Grid */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 md:gap-12 lg:gap-16">
-                            
+
                             {/* Left Column */}
                             <div className="space-y-5 sm:space-y-6 md:space-y-7">
                                 {leftItems.map((item) => (
@@ -105,7 +105,7 @@ function Qualification() {
                                         </div>
 
                                         {/* Text */}
-                                        <p className="text-[20px] text-gray-200 font-normal leading-relaxed pt-0.5">
+                                        <p className="font-line font-bold text-[20px] text-[#D0C6AB]  leading-relaxed pt-0.5">
                                             {item.text}
                                         </p>
                                     </div>
@@ -144,7 +144,7 @@ function Qualification() {
                                         </div>
 
                                         {/* Text */}
-                                        <p className="text-[20px] text-gray-200 font-normal leading-relaxed pt-0.5">
+                                        <p className="font-line font-bold text-[20px] text-[#D0C6AB]  leading-relaxed pt-0.5">
                                             {item.text}
                                         </p>
                                     </div>
@@ -153,7 +153,7 @@ function Qualification() {
                         </div>
 
                         {/* CTA Button */}
-                        <div className="mt-12 sm:mt-14 md:mt-16 lg:mt-20 flex justify-center">
+                        <div className="mt-10 sm:mt-12 md:mt-14 lg:mt-16 flex justify-center">
                             <a
                                 href="#submit"
                                 className="

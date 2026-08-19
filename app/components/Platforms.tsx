@@ -1,9 +1,35 @@
 'use client'
 
 import React from 'react'
-import { platformsData } from '../data/platforms'
+import { useEffect, useState } from 'react'
+import PlatformCard from './PlatformCard'
+import { platformsData, type PlatformItem } from '../data/platforms'
 
 function Platforms() {
+    const [selectedPlatformId, setSelectedPlatformId] = useState<string | null>(null)
+    const selectedPlatform = platformsData.find(
+        (item) => item.id === selectedPlatformId,
+    )
+
+    useEffect(() => {
+        if (!selectedPlatform) {
+            return
+        }
+
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setSelectedPlatformId(null)
+            }
+        }
+
+        document.addEventListener('keydown', handleEscape)
+        return () => document.removeEventListener('keydown', handleEscape)
+    }, [selectedPlatform])
+
+    const openPlatformCard = (platformId: PlatformItem['id']) => {
+        setSelectedPlatformId(platformId)
+    }
+
     return (
         <section className="w-full bg-[#0a0a0a] py-8 sm:py-12 md:py-16 px-4 sm:px-6">
             <div className="max-w-[1150px] mx-auto">
@@ -79,7 +105,7 @@ function Platforms() {
                                 {/* Country + Title */}
                                 <div className="mx-2 sm:mx-4">
                                     <div className="text-xs sm:text-[15px] text-gray-400 mb-0.5 flex items-center gap-1 mb-2 sm:mb-4">
-                                        <div className="h-6 sm:h-[30px] mr-1 sm:mr-2 flex items-center justify-center border border-gray-700 rounded-[3px] w-6 sm:w-[30px]" >
+                                        <div className="h-6 sm:h-[30px] mr-1 sm:mr-2 flex items-center justify-center border border-gray-700 rounded-[3px] " >
                                             <img
                                                 src={item.logoCountry}
                                                 alt={`${item.title} country logo`}
@@ -147,53 +173,57 @@ function Platforms() {
                                             ประเภทสินค้า:
                                         </span>
 
-                                        <p className="text-xs sm:text-sm md:text-[20px] leading-snug sm:leading-normal text-gray-300 line-clamp-4">
+                                        <p className="text-xs sm:text-sm md:text-[10px] lg:text-[20px] leading-snug sm:leading-normal text-gray-300 line-clamp-4">
                                             {item.targetProducts}
                                         </p>
                                     </div>
                                 </div>
 
                                 {/* Buttons */}
-                                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2 md:ml-0 lg:ml-50 pt-2 sm:pt-0">
+                                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2 md:ml-5 lg:ml-50 pt-2 sm:pt-0">
 
-                                    <a
-                                        href={item.applyLink || '#apply'}
+                                    <button
+                                        type="button"
+                                        onClick={() => openPlatformCard(item.id)}
                                         className="
-                                            px-6 sm:px-11
-                                            py-2.5 sm:py-4
+                                           flex-1 basis-0
+                                            px-6 sm:px-11 md:px-7
+                                            py-2.5 sm:py-4 md:py-2.5
                                             rounded-full
-                                            text-xs sm:text-[16px]
+                                            text-xl sm:text-[16px] md:text-xs lg:text-xl
                                             font-line
                                             text-white
-                                            bg-gradient-to-r
-                                            from-blue-600
-                                            to-blue-700
-                                            hover:from-blue-500
-                                            hover:to-blue-600
+                                            bg-[#14478E]
+                                            hover:bg-[#1d5aae]
                                             shadow-md
                                             transition-all
+                                            duration-500
                                             active:scale-95
                                             text-center
+                                            whitespace-nowrap
                                         "
                                     >
                                         ข้อมูลเพิ่มเติม
-                                    </a>
+                                    </button>
 
                                     <a
                                         href={item.detailLink || '#detail'}
                                         className="
-                                            px-6 sm:px-11
-                                            py-2.5 sm:py-4
+                                           flex-1 basis-0
+                                            px-6 sm:px-11 md:px-7
+                                            py-2.5 sm:py-4 md:py-2.5
                                             rounded-full
-                                            text-xs sm:text-[16px]
+                                            text-xl sm:text-[16px] md:text-xs lg:text-xl
                                             font-line
                                             text-[#FFCC00]
                                             border
                                             border-[#FFCC00]
                                             hover:bg-[#FFCC00]/10
                                             transition-all
+                                            duration-500
                                             active:scale-95
                                             text-center
+                                            whitespace-nowrap
                                         "
                                     >
                                         คู่มือร้านค้า
@@ -205,6 +235,29 @@ function Platforms() {
                     ))}
                 </div>
             </div>
+
+            {selectedPlatform && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-4 sm:p-8"
+                    role="presentation"
+                    onClick={() => setSelectedPlatformId(null)}
+                >
+                    <div
+                        className="w-full max-w-[588px]"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby={`platform-card-${selectedPlatform.id}`}
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <div className="relative">
+                            
+                            <div id={`platform-card-${selectedPlatform.id}`}>
+                                <PlatformCard item={selectedPlatform} />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </section>
     )
 }

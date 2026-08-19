@@ -25,8 +25,8 @@ function Submit() {
         email: ''
     })
 
-const [showPopup, setShowPopup] = useState(false)
-const [popupType, setPopupType] = useState<'success' | 'error'>('success')
+    const [showPopup, setShowPopup] = useState(false)
+    const [popupType, setPopupType] = useState<'success' | 'error'>('success')
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target
@@ -36,49 +36,49 @@ const [popupType, setPopupType] = useState<'success' | 'error'>('success')
         }))
     }
 
-   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
 
-    // ตรวจสอบช่องที่จำเป็น
-    const requiredFields = [
-        formData.companyName,
-        formData.registrationNumber,
-        formData.brandName,
-        formData.productType,
-        formData.fullName,
-        formData.phone,
-        formData.email,
-    ]
+        // ตรวจสอบช่องที่จำเป็น
+        const requiredFields = [
+            formData.companyName,
+            formData.registrationNumber,
+            formData.brandName,
+            formData.productType,
+            formData.fullName,
+            formData.phone,
+            formData.email,
+        ]
 
-    const isIncomplete = requiredFields.some(
-        (value) => value.trim() === ''
-    )
+        const isIncomplete = requiredFields.some(
+            (value) => value.trim() === ''
+        )
 
-    // ถ้าข้อมูลไม่ครบ
-    if (isIncomplete) {
-        setPopupType('error')
+        // ถ้าข้อมูลไม่ครบ
+        if (isIncomplete) {
+            setPopupType('error')
+            setShowPopup(true)
+            return
+        }
+
+        // ถ้าข้อมูลครบ
+        console.log('Form submitted:', formData)
+
+        setPopupType('success')
         setShowPopup(true)
-        return
+
+        // reset form
+        setFormData({
+            companyName: '',
+            registrationNumber: '',
+            brandName: '',
+            productType: '',
+            website: '',
+            fullName: '',
+            phone: '',
+            email: ''
+        })
     }
-
-    // ถ้าข้อมูลครบ
-    console.log('Form submitted:', formData)
-
-    setPopupType('success')
-    setShowPopup(true)
-
-    // reset form
-    setFormData({
-        companyName: '',
-        registrationNumber: '',
-        brandName: '',
-        productType: '',
-        website: '',
-        fullName: '',
-        phone: '',
-        email: ''
-    })
-}
 
     const closePopup = () => setShowPopup(false)
 
@@ -130,7 +130,7 @@ const [popupType, setPopupType] = useState<'success' | 'error'>('success')
                             <input
                                 type="text"
                                 name="registrationNumber"
-                                placeholder="เลขเบียนบิติคนคลอง"
+                                placeholder="เลขทะเบียนนิติบุคคล"
                                 value={formData.registrationNumber}
                                 onChange={handleChange}
                                 className="
@@ -345,93 +345,93 @@ const [popupType, setPopupType] = useState<'success' | 'error'>('success')
                 </form>
             </div>
 
-            
-           {showPopup && (
-    <div
-        className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
-        onClick={closePopup}
-    >
-        <div
-            className="relative w-full max-w-sm rounded-2xl bg-white p-8 text-center shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-        >
-            {/* Close button */}
-            <button
-                type="button"
-                onClick={closePopup}
-                className="absolute right-4 top-3 text-2xl font-bold text-gray-400 transition hover:text-gray-600"
-                aria-label="Close"
-            >
-                &times;
-            </button>
 
-            {popupType === 'error' ? (
-                <>
-                    {/* Error Icon */}
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
-                        <svg
-                            className="h-9 w-9 text-red-500"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            viewBox="0 0 24 24"
+            {showPopup && (
+                <div
+                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
+                    onClick={closePopup}
+                >
+                    <div
+                        className="relative w-full max-w-sm rounded-2xl bg-white p-8 text-center shadow-2xl"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        {/* Close button */}
+                        <button
+                            type="button"
+                            onClick={closePopup}
+                            className="absolute right-4 top-3 text-2xl font-bold text-gray-400 transition hover:text-gray-600"
+                            aria-label="Close"
                         >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M6 18L18 6M6 6l12 12"
-                            />
-                        </svg>
-                    </div>
+                            &times;
+                        </button>
 
-                    {/* Error Message */}
-                    <h3 className="font-line mb-2 text-2xl font-bold text-gray-800">
-                        ข้อมูลไม่ครบถ้วน
-                    </h3>
+                        {popupType === 'error' ? (
+                            <>
+                                {/* Error Icon */}
+                                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                                    <svg
+                                        className="h-9 w-9 text-red-500"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M6 18L18 6M6 6l12 12"
+                                        />
+                                    </svg>
+                                </div>
 
-                    <p className="font-line mb-6 text-gray-500">
-                        กรุณากรอกข้อมูลให้ครบถ้วน
-                        <br />
-                        ก่อนกดลงทะเบียน
-                    </p>
-                </>
-            ) : (
-                <>
-                    {/* Success Icon */}
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-                        <svg
-                            className="h-9 w-9 text-green-600"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M5 13l4 4L19 7"
-                            />
-                        </svg>
-                    </div>
+                                {/* Error Message */}
+                                <h3 className="font-line mb-2 text-2xl font-bold text-gray-800">
+                                    ข้อมูลไม่ครบถ้วน
+                                </h3>
 
-                    {/* Success Message */}
-                    <h3 className="font-line mb-2 text-2xl font-bold text-gray-800">
-                        ส่งข้อมูลสำเร็จ
-                    </h3>
+                                <p className="font-line mb-6 text-gray-500">
+                                    กรุณากรอกข้อมูลให้ครบถ้วน
+                                    <br />
+                                    ก่อนกดลงทะเบียน
+                                </p>
+                            </>
+                        ) : (
+                            <>
+                                {/* Success Icon */}
+                                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+                                    <svg
+                                        className="h-9 w-9 text-green-600"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M5 13l4 4L19 7"
+                                        />
+                                    </svg>
+                                </div>
 
-                    <p className="font-line mb-6 text-gray-500">
-                        เราได้รับข้อมูลของคุณแล้ว
-                        <br />
-                        ทีมงานจะติดต่อกลับโดยเร็วที่สุด
-                    </p>
-                </>
-            )}
+                                {/* Success Message */}
+                                <h3 className="font-line mb-2 text-2xl font-bold text-gray-800">
+                                    ส่งข้อมูลสำเร็จ
+                                </h3>
 
-            {/* Button */}
-            <button
-                type="button"
-                onClick={closePopup}
-                className="
+                                <p className="font-line mb-6 text-gray-500">
+                                    เราได้รับข้อมูลของคุณแล้ว
+                                    <br />
+                                    ทีมงานจะติดต่อกลับโดยเร็วที่สุด
+                                </p>
+                            </>
+                        )}
+
+                        {/* Button */}
+                        <button
+                            type="button"
+                            onClick={closePopup}
+                            className="
                     font-line
                     w-full
                     rounded-full
@@ -444,12 +444,12 @@ const [popupType, setPopupType] = useState<'success' | 'error'>('success')
                     hover:bg-[#FFD700]
                     hover:shadow-lg
                 "
-            >
-                ปิด
-            </button>
-        </div>
-    </div>
-)}
+                        >
+                            ปิด
+                        </button>
+                    </div>
+                </div>
+            )}
         </section>
     )
 }

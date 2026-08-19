@@ -34,6 +34,7 @@ function Hero() {
                     relative z-10
                     w-full
                     max-w-[1400px]
+                    lg:max-w-[90%]
                     mx-auto
                     px-6
                     sm:px-20
@@ -41,6 +42,10 @@ function Hero() {
                     lg:px-16
                     xl:px-20
                     2xl:px-24
+
+                    flex
+                    justify-center
+                    sm:justify-start
                 "
             >
 
@@ -54,7 +59,9 @@ function Hero() {
                         2xl:max-w-[680px]
 
                         flex flex-col
-                        items-start
+                        
+                        items-center
+                        sm:items-start
 
                         gap-4
                         sm:gap-6
@@ -94,6 +101,8 @@ function Hero() {
 
                                 font-bold
                                 tracking-tight
+                                text-center
+                                sm:text-left
                                 text-[#FFCC00]
                                 leading-[1.05]
                                 uppercase
@@ -118,6 +127,8 @@ function Hero() {
 
                                 font-bold
                                 text-[#FFCC00]
+                                text-center
+                                sm:text-left
                                 tracking-wide
                                 pt-1
                             "
@@ -138,6 +149,9 @@ function Hero() {
                             md:text-lg
                             lg:text-xl
                             2xl:text-2xl
+
+                            text-center
+                            sm:text-left
 
                             leading-relaxed
                             font-normal

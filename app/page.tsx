@@ -4,6 +4,7 @@ import Platforms from "./components/Platforms";
 import Qualification from "./components/Qualification";
 import Submit from "./components/Submit";
 import Footer from "./components/Footer";
+import PlatformCard from "./components/PlatformCard";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Qualification/>
       <Submit/>
       <Footer />
+      
     </>
   );
 }

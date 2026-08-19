@@ -5,38 +5,26 @@ import React from 'react'
 function Footer() {
     return (
         <footer className="w-full bg-[url('/imgFooter/img.png')] bg-cover bg-center bg-no-repeat relative overflow-hidden">
-            
-            {/* Decorative vertical stripes overlay */}
-            <div className="absolute inset-0 opacity-30 pointer-events-none">
-                <div className="flex h-full w-full">
-                    {[...Array(20)].map((_, i) => (
-                        <div
-                            key={i}
-                            className={`h-full flex-1 ${
-                                i % 2 === 0 ? 'bg-gray-300' : 'bg-transparent'
-                            }`}
-                        />
-                    ))}
-                </div>
-            </div>
-            
+
+
+
             {/* Content */}
-            <div className="relative z-10 py-12 sm:py-14 md:py-16 lg:py-20 px-4 sm:px-6 md:px-8 lg:px-16">
-                <div className="max-w-7xl mx-auto">
-                    <h3 className="font-ibm text-base sm:text-lg md:text-xl lg:text-4xl font-bold text-[#FFCC00] text-center mb-15">
-                                สอบถามข้อมูลเพิ่มเติม
-                            </h3>
-                    
+            <div className="relative z-10 px-6 sm:px-10 pb-5 pt-10 sm:pt-15">
+                <div className="max-w-6xl mx-auto">
+                    <h3 className="font-ibm text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#FFCC00] text-center mb-8 md:mb-10">
+                        สอบถามข้อมูลเพิ่มเติม
+                    </h3>
+
                     {/* Main Content Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 md:gap-12 mb-8 sm:mb-10 md:mb-12">
-                        
-                        
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-12 mb-8 sm:mb-10 md:mb-12 items-start">
+
+
                         {/* Left Section - Contact Phone */}
                         <div className="flex items-center justify-center md:justify-start gap-4 sm:gap-5">
                             <div className="flex-shrink-0">
-                                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-7 md:h-7 lg:w-10 lg:h-10 bg-white/20 rounded-full flex items-center justify-center">
                                     <svg
-                                        className="w-5 h-5 sm:w-6 sm:h-6 text-white"
+                                        className="w-5 h-5 sm:w-6 sm:h-6 md:w-3 md:h-3 lg:w-5 lg:h-5"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -60,14 +48,14 @@ function Footer() {
                             </div>
                         </div>
 
-                        {/* Center Section - Contact Email & Heading */}
-                        <div className="flex flex-col items-center justify-center gap-3 sm:gap-4">
-                            
+                        {/* Center Section - Contact Email */}
+                        <div className="flex flex-col h-5 md:h-10 items-center justify-center gap-3 sm:gap-4">
+
                             <div className="flex items-center gap-3 sm:gap-4">
                                 <div className="flex-shrink-0">
-                                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                    <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-7 md:h-7 lg:w-10 lg:h-10 bg-white/20 rounded-full flex items-center justify-center">
                                         <svg
-                                            className="w-5 h-5 sm:w-6 sm:h-6 text-white"
+                                            className="w-5 h-5 sm:w-6 sm:h-6 md:w-3 md:h-3 lg:w-5 lg:h-5"
                                             fill="none"
                                             stroke="currentColor"
                                             viewBox="0 0 24 24"
@@ -82,29 +70,30 @@ function Footer() {
                                     </div>
                                 </div>
                                 <div>
-                                    <div className="font-line text-xs sm:text-sm text-gray-300">
+                                    <p className="font-line text-xs sm:text-sm text-gray-300">
                                         Email:
-                                        <a
+                                    </p>
+                                    <a
                                         href="mailto:digitalnet@ditp.co.th"
-                                        className="font-line text-xs sm:text-sm text-white font-semibold hover:text-[#FFCC00] transition-colors ml-2"
+                                        className="font-line text-sm sm:text-base text-white font-semibold hover:text-[#FFCC00] transition-colors  break-all"
                                     >
                                         digitalnet@ditp.co.th
                                     </a>
-                                    </div>
                                 </div>
                             </div>
                         </div>
 
+
                         {/* Right Section - Social Media */}
-                        <div className="flex flex-col items-center md:items-end gap-4 sm:gap-5">
-                            <div className="flex items-center gap-4 sm:gap-5">
+                        <div className="flex flex-col sm:flex-row  items-center  gap-1 ">
+                            <div className="flex items-center gap-3 sm:gap-4 md:gap-3 lg:gap-3">
                                 {/* Facebook */}
                                 <a
                                     href="https://facebook.com"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="
-                                        w-10 h-10 sm:w-12 sm:h-12
+                                        w-10 h-10 sm:w-12 sm:h-12 md:w-7 md:h-7 lg:w-10 lg:h-10
                                         rounded-full
                                         bg-white/20
                                         hover:bg-[#FFCC00]
@@ -116,7 +105,7 @@ function Footer() {
                                     title="Facebook"
                                 >
                                     <svg
-                                        className="w-5 h-5 sm:w-6 sm:h-6"
+                                        className="w-5 h-5 sm:w-6 sm:h-6 md:w-3 md:h-3 lg:w-5 lg:h-5"
                                         fill="currentColor"
                                         viewBox="0 0 24 24"
                                     >
@@ -130,7 +119,7 @@ function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="
-                                        w-10 h-10 sm:w-12 sm:h-12
+                                        w-10 h-10 sm:w-12 sm:h-12 md:w-7 md:h-7 lg:w-10 lg:h-10
                                         rounded-full
                                         bg-white/20
                                         hover:bg-[#FFCC00]
@@ -142,7 +131,7 @@ function Footer() {
                                     title="Twitter"
                                 >
                                     <svg
-                                        className="w-5 h-5 sm:w-6 sm:h-6"
+                                        className="w-5 h-5 sm:w-6 sm:h-6 md:w-3 md:h-3 lg:w-5 lg:h-5"
                                         fill="currentColor"
                                         viewBox="0 0 24 24"
                                     >
@@ -156,7 +145,7 @@ function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="
-                                        w-10 h-10 sm:w-12 sm:h-12
+                                        w-10 h-10 sm:w-12 sm:h-12 md:w-7 md:h-7 lg:w-10 lg:h-10
                                         rounded-full
                                         bg-white/20
                                         hover:bg-[#FFCC00]
@@ -168,7 +157,7 @@ function Footer() {
                                     title="Instagram"
                                 >
                                     <svg
-                                        className="w-5 h-5 sm:w-6 sm:h-6"
+                                        className="w-5 h-5 sm:w-6 sm:h-6 md:w-3 md:h-3 lg:w-5 lg:h-5"
                                         fill="currentColor"
                                         viewBox="0 0 24 24"
                                     >
@@ -184,7 +173,7 @@ function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="
-                                        w-10 h-10 sm:w-12 sm:h-12
+                                        w-10 h-10 sm:w-12 sm:h-12 md:w-7 md:h-7 lg:w-10 lg:h-10
                                         rounded-full
                                         bg-white/20
                                         hover:bg-[#FFCC00]
@@ -196,19 +185,21 @@ function Footer() {
                                     title="YouTube"
                                 >
                                     <svg
-                                        className="w-5 h-5 sm:w-6 sm:h-6"
+                                        className="w-5 h-5 sm:w-6 sm:h-6 md:w-3 md:h-3 lg:w-5 lg:h-5"
                                         fill="currentColor"
                                         viewBox="0 0 24 24"
                                     >
                                         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                                     </svg>
                                 </a>
-                                 <p className="font-line text-xs sm:text-sm text-gray-300 text-center md:text-right">
-                                TOPTHAI BY DITP
-                            </p>
                             </div>
 
-                           
+                            {/* Brand text - now directly under the icons, close spacing */}
+                            <div className='flex  h-5 md:h-10  items-center'>
+                                <p className="font-line text-xs sm:text-sm md:text-[7px] lg:text-[15px] text-gray-300 text-center  md:text-right mt-1 sm:ml-3">
+                                    TOPTHAI BY DITP
+                                </p>
+                            </div>
                         </div>
                     </div>
 
@@ -223,7 +214,7 @@ function Footer() {
                     </div>
                 </div>
             </div>
-        </footer>
+        </footer >
     )
 }
 
